@@ -2,6 +2,8 @@
 
 Juego web interactivo tipo memorama creado como proyecto conmemorativo para el **2.º Semestre de la Ingeniería en Desarrollo de Software (UnADM)**. El tablero cuenta con **24 cartas (12 pares)** que representan a los compañeros del grupo; al encontrar cada par, se despliega una tarjeta con su nombre completo y una frase o recuerdo personal.
 
+- **Demo en vivo:** [https://github.io](https://github.io)
+
 ## Características principales
 - **Tablero de 24 cartas (12 pares):** Duplica automáticamente el arreglo de 12 compañeros y baraja las posiciones en cada partida mediante el algoritmo **Fisher-Yates**.
 - **Tarjeta de recuerdos dinámica:** Al emparejar dos cartas iguales, muestra en pantalla el nombre completo y la frase conmemorativa del compañero descubierto.
@@ -10,7 +12,7 @@ Juego web interactivo tipo memorama creado como proyecto conmemorativo para el *
   - Si las cartas no coinciden, permanecen visibles durante **850 ms** antes de voltearse mostrando la imagen de reverso (`img/donde.jpg`).
 - **Pantalla de victoria:** Al completar los 12 pares, el tablero se transforma en una imagen conmemorativa final (`img/fin.jpg` con proporción `965 / 515`), muestra un mensaje de felicitación, los créditos y habilita el botón **Volver a jugar** para reiniciar sin recargar la página.
 - **Diseño responsivo con CSS Grid y *Glassmorphism*:**
-  - **Escritorio (`> 960px`):** Cuadrícula de 6 columnas × 4 filas.
+  - **Escritorio (`> 960px`):** Cuadrícula de 6 columnas × 4 filas ajustada a pantalla completa (`100vh`) sin desplazamiento vertical.
   - **Tablet (`≤ 960px`):** Cuadrícula de 4 columnas × 6 filas.
   - **Móvil (`≤ 600px`):** Cuadrícula de 3 columnas × 8 filas.
 
@@ -30,16 +32,20 @@ Juego web interactivo tipo memorama creado como proyecto conmemorativo para el *
     ├── Logo-ricodi.jpg # Logotipo animado del autor
     ├── donde.jpg       # Reverso de las cartas al ocultarse
     ├── fin.jpg         # Imagen final al completar todos los pares
-    └── [Compañero].jpg # Fotografías de los 12 compañeros (Ricardo, Santiago, Anabel, etc.)
+    └── [Compañero].jpg # Fotografías de los 12 compañeros
 ```
 
 ## Cómo ejecutarlo en local
 1. Clona o descarga este repositorio en tu computadora:
    ```bash
-   git clone [URL-DE-TU-REPOSITORIO]
+   git clone https://github.com
    ```
-2. Entra a la carpeta del proyecto.
+2. Entra a la carpeta del proyecto:
+   ```bash
+   cd Recuerdo_UnADM
+   ```
 3. Abre `index.html` directamente en tu navegador web o ejecútalo con la extensión **Live Server** en Visual Studio Code.
 
 ## Autor
 - **Ricardo Diosdado (`ricodicaito`)** — [Canal de YouTube (@icaito-ricodi-resica)](https://youtube.com)
+
