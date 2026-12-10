@@ -4,6 +4,10 @@ Juego web interactivo tipo memorama creado como proyecto conmemorativo para el *
 
 - **Demo en vivo:** [https://github.io](https://github.io)
 
+## Vista previa
+
+![Captura de pantalla de Recuerdo UnADM](img/preview.jpg)
+
 ## Características principales
 - **Tablero de 24 cartas (12 pares):** Duplica automáticamente el arreglo de 12 compañeros y baraja las posiciones en cada partida mediante el algoritmo **Fisher-Yates**.
 - **Tarjeta de recuerdos dinámica:** Al emparejar dos cartas iguales, muestra en pantalla el nombre completo y la frase conmemorativa del compañero descubierto.
@@ -32,6 +36,7 @@ Juego web interactivo tipo memorama creado como proyecto conmemorativo para el *
     ├── Logo-ricodi.jpg # Logotipo animado del autor
     ├── donde.jpg       # Reverso de las cartas al ocultarse
     ├── fin.jpg         # Imagen final al completar todos los pares
+    ├── preview.png     # Captura de pantalla del juego para el README
     └── [Compañero].jpg # Fotografías de los 12 compañeros
 ```
 
