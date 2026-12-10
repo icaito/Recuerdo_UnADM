@@ -6,7 +6,7 @@ Juego web interactivo tipo memorama creado como proyecto conmemorativo para el *
 
 ## Vista previa
 
-![Captura de pantalla de Recuerdo UnADM](img/preview.jpg)
+![Captura de pantalla de Recuerdo UnADM](img/preview.jpg y img/Img_Cel.jpg)
 
 ## Características principales
 - **Tablero de 24 cartas (12 pares):** Duplica automáticamente el arreglo de 12 compañeros y baraja las posiciones en cada partida mediante el algoritmo **Fisher-Yates**.
