@@ -172,53 +172,68 @@ h1 {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: space-evenly;
   }
 
   .contenedor-logo {
-    margin: 8px auto 0;
+    margin: 4px auto 0;
   }
 
   .logo-rebote {
-    width: 48px;
+    width: 42px;
   }
 
   h1 {
-    font-size: 1.8em;
-    margin: 2px 0;
+    font-size: 1.6em;
+    margin: 0;
   }
 
   .subtitulo,
   .mensaje-fin,
   .texto-autor {
-    padding: 4px 14px;
-    margin: 4px auto;
-    font-size: 0.9rem;
+    padding: 3px 12px;
+    margin: 2px auto;
+    font-size: 0.85rem;
   }
 
   #memory_board {
-    width: auto;
-    height: 60vh;
+    width: auto !important;
+    height: 54vh;
+    max-height: 54vh;
     aspect-ratio: 6 / 4;
     max-width: 95vw;
-    margin: 6px auto;
-    padding: 10px;
+    margin: 4px auto;
+    padding: 8px;
     gap: 8px;
   }
 
+  /* Mantiene visible el último recuerdo junto con fin.jpg, el botón y los créditos */
+  #memory_board[style*="fin.jpg"] {
+    width: auto !important;
+    height: 40vh !important;
+    max-height: 40vh !important;
+    aspect-ratio: 965 / 515 !important;
+    padding: 0 !important;
+  }
+
   .info-par {
-    margin: 6px auto;
-    padding: 8px 16px;
-    font-size: 0.95rem;
+    margin: 4px auto;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
+
+  .info-par strong {
+    font-size: 1rem;
+    margin-bottom: 2px;
   }
 
   .contenedor-boton {
-    margin: 4px auto 10px;
+    margin: 2px auto;
   }
 
   #btn-reiniciar {
-    padding: 8px 20px;
-    font-size: 1rem;
+    padding: 6px 18px;
+    font-size: 0.95rem;
   }
 }
 
