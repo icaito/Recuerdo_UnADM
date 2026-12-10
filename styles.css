@@ -165,6 +165,64 @@ h1 {
   100% { transform: translateY(0); }
 }
 
+/* Vista de escritorio sin barra de desplazamiento */
+@media (min-width: 961px) {
+  html, body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .contenedor-logo {
+    margin: 8px auto 0;
+  }
+
+  .logo-rebote {
+    width: 48px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+    margin: 2px 0;
+  }
+
+  .subtitulo,
+  .mensaje-fin,
+  .texto-autor {
+    padding: 4px 14px;
+    margin: 4px auto;
+    font-size: 0.9rem;
+  }
+
+  #memory_board {
+    width: auto;
+    height: 60vh;
+    aspect-ratio: 6 / 4;
+    max-width: 95vw;
+    margin: 6px auto;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .info-par {
+    margin: 6px auto;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .contenedor-boton {
+    margin: 4px auto 10px;
+  }
+
+  #btn-reiniciar {
+    padding: 8px 20px;
+    font-size: 1rem;
+  }
+}
+
+/* Vista tablet */
 @media (max-width: 960px) {
   #memory_board {
     grid-template-columns: repeat(4, 1fr);
@@ -172,6 +230,7 @@ h1 {
   }
 }
 
+/* Vista móvil */
 @media (max-width: 600px) {
   h1 {
     font-size: 1.5em;
@@ -197,3 +256,4 @@ h1 {
     padding: 12px;
   }
 }
+
