@@ -18,6 +18,49 @@ let vector = [...companeros, ...companeros];
 let cartas_pares = [];
 let cartas_abiertas = [];
 
+// --- Motor de efectos de sonido (Web Audio API - Funciona 100% offline) ---
+let sonidoActivo = true;
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+const audioCtx = AudioContextClass ? new AudioContextClass() : null;
+
+function tocarNota(frecuencia, duracion, tipo = 'sine', retraso = 0) {
+  if (!sonidoActivo || !audioCtx) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = tipo;
+  osc.frequency.setValueAtTime(frecuencia, audioCtx.currentTime + retraso);
+
+  gain.gain.setValueAtTime(0.15, audioCtx.currentTime + retraso);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + retraso + duracion);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(audioCtx.currentTime + retraso);
+  osc.stop(audioCtx.currentTime + retraso + duracion);
+}
+
+const sonidos = {
+  voltear: () => tocarNota(520, 0.09, 'sine'),
+  acierto: () => {
+    tocarNota(523.25, 0.14, 'triangle', 0);    // Do
+    tocarNota(659.25, 0.22, 'triangle', 0.11); // Mi
+  },
+  error: () => {
+    tocarNota(240, 0.14, 'sawtooth', 0);
+    tocarNota(190, 0.20, 'sawtooth', 0.12);
+  },
+  victoria: () => {
+    tocarNota(523.25, 0.15, 'triangle', 0);    // Do
+    tocarNota(659.25, 0.15, 'triangle', 0.14); // Mi
+    tocarNota(783.99, 0.15, 'triangle', 0.28); // Sol
+    tocarNota(1046.5, 0.40, 'triangle', 0.42); // Do agudo
+  }
+};
+
 class Juego {
   constructor() {}
 
@@ -43,6 +86,7 @@ class Juego {
 
       cartaActual.style.backgroundImage = `url('${datos.img}')`;
       cartaActual.innerHTML = `<span class="etiqueta-carta">${datos.corto}</span>`;
+      sonidos.voltear();
 
       cartas_pares.push({
         idCompanero: datos.id,
@@ -64,6 +108,7 @@ class Juego {
           limpiar();
 
           if (cartas_abiertas.length === vector.length) {
+            sonidos.victoria();
             const board = document.getElementById("memory_board");
             document.getElementById("fin").innerHTML = "¡¡Felicidades!! Encontraste a todos los compañeros del 2.º Semestre";
             board.innerHTML = "";
@@ -76,8 +121,11 @@ class Juego {
             board.style.backgroundPosition = "center";
             document.getElementById("autor").innerHTML = "Recuerdo 2.º Semestre UnADM · Desarrollado por ricodicaito";
             document.getElementById("btn-reiniciar").style.display = "block";
+          } else {
+            sonidos.acierto();
           }
         } else {
+          sonidos.error();
           setTimeout(volver, 850);
         }
       }
@@ -120,5 +168,16 @@ const reiniciarJuego = () => {
   juego.newBoard();
 };
 
+// Control del botón de silenciar/activar sonido
+const btnSonido = document.getElementById('btn-sonido');
+if (btnSonido) {
+  btnSonido.addEventListener('click', function() {
+    sonidoActivo = !sonidoActivo;
+    btnSonido.textContent = sonidoActivo ? '🔊 Sonido: Activado' : '🔇 Sonido: Silenciado';
+    btnSonido.classList.toggle('silenciado', !sonidoActivo);
+  });
+}
+
 const juego = new Juego();
 juego.newBoard();
+
