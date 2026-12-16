@@ -6,13 +6,16 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <meta name="author" content="Ricardo Diosdado">
   <meta name="description" content="Memorama conmemorativo 2do Semestre - Desarrollo de Software UnADM">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="img/favicon.ico">
+  <link rel="apple-touch-icon" href="img/Logo-ricodi.jpg">
   <title>Recuerdo UnADM</title>
 </head>
 <body>
   <div class="contenedor-logo">
-    <a href="https://www.youtube.com/@icaito-ricodi-resica" target="_blank" title="Canal de Youtube">
+    <a href="https://www.youtube.com/@icaito-ricodi-resica" target="_blank" rel="noopener noreferrer" title="Canal de Youtube">
       <img src="img/Logo-ricodi.jpg" alt="Logo-icaito" class="logo-rebote">
     </a>
   </div>
@@ -35,5 +38,13 @@
   <p id="autor" class="texto-autor"></p>
 
   <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
+  </script>
 </body>
 </html>
+
