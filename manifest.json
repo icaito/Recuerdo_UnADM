@@ -9,14 +9,17 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "img/Logo-ricodi.jpg",
+      "src": "img/fin.jpg",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
-      "src": "img/Logo-ricodi.jpg",
+      "src": "img/fin.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
+
