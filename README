@@ -54,3 +54,21 @@ Juego web interactivo tipo memorama creado como proyecto conmemorativo para el *
 ## Autor
 - **Ricardo Diosdado (`ricodicaito`)** — [Canal de YouTube (@icaito-ricodi-resica)](https://youtube.com)
 
+## 📱 Instalación como App (Android / PWA)
+
+Este proyecto funciona como una **Progressive Web App (PWA)** con soporte sin conexión:
+1. Abre el enlace de GitHub Pages en **Google Chrome** desde tu celular Android.
+2. Toca los **tres puntos (`⋮`)** arriba a la derecha y elige **"Instalar aplicación"**.
+3. El juego se instalará en tu pantalla de inicio y podrás jugarlo incluso sin internet.
+
+## 📂 Estructura del proyecto
+
+```text
+├── img/               # Fotos de compañeros, fondo, favicon y logotipo
+├── index.html         # Estructura principal del tablero y registro PWA
+├── styles.css         # Estilos responsivos (PC, tablet y celular)
+├── script.js          # Lógica del memorama, mezcla y mensajes de recuerdo
+├── manifest.json      # Configuración de la app instalable (PWA)
+├── sw.js              # Caché y modo sin conexión (Service Worker)
+└── README.md          # Documentación del proyecto
+```
