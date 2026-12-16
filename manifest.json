@@ -1,0 +1,22 @@
+{
+  "name": "Memorama UnADM - 2do Semestre",
+  "short_name": "Memorama UnADM",
+  "description": "Memorama conmemorativo 2do Semestre - Ing. en Desarrollo de Software UnADM",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/Logo-ricodi.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "img/Logo-ricodi.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
