@@ -1,4 +1,4 @@
-const CACHE_NAME = 'memorama-unadm-v3';
+const CACHE_NAME = 'memorama-unadm-v4';
 const ARCHIVOS_CACHE = [
   './',
   './index.html',
