@@ -92,6 +92,28 @@ h1 {
   transition: transform 0.15s ease;
 }
 
+.contenedor-audio {
+  display: flex;
+  justify-content: center;
+  margin: 6px auto 10px;
+}
+
+.btn-audio {
+  background: rgba(10, 15, 25, 0.85);
+  color: #10df5f;
+  border: 1px solid #10df5f;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-audio.silenciado {
+  color: #94a3b8;
+  border-color: #64748b;
+}
+
 @media (hover: hover) {
   #memory_board > div:hover {
     transform: scale(1.04);
